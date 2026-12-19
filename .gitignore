@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 .env
+# .shared-secrets/sync.sh が作るバックアップ（実キー入り）
+.env.bak.*
 *.egg-info/
 dist/
 build/
