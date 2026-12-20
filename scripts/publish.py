@@ -43,6 +43,9 @@ PUBLISH_TARGETS: list[str] = [
     "output/derived/",
     "output/watchlist_*.csv",
     "output/trigger_holdings_summary.csv",
+    # 明細。サマリーと同じ回に build_trigger_holdings_wh.py が書くので必ず対で出す
+    # （2026-08-25〜12-20 はここから漏れていて、公開リポで明細だけ古い版のままだった）。
+    "output/trigger_holdings.csv",
     "output/trigger_analysis_*.md",
     "output/dashboard_*.html",
     "output/diff_*.md",

@@ -2,6 +2,15 @@
 
 > このプロジェクトを触る前にまずここを読む。詳細な使い方は README.md。
 
+## 2026-12-20 追記（明細CSVの公開漏れを解消）
+
+- `output/trigger_holdings.csv`（明細）が `scripts/publish.py` の `PUBLISH_TARGETS` から漏れていて、
+  日次ジョブがコミットしていなかった。同じ回に作られる `trigger_holdings_summary.csv` は対象なので、
+  **公開リポは 2026-08-25〜12-20 のあいだ「サマリー＝8/25 再生成版・明細＝8/18 版」で食い違っていた**。
+- 明細を `PUBLISH_TARGETS` に追加し、作業ツリーに残っていた 8/25 版（2,024行）をコミットして揃えた。
+  以後は `scripts/build_trigger_holdings_wh.py` で作り直せば、翌朝の日次で明細も一緒に公開される。
+- **データは 2026-08-25 時点のまま**。2026-12-20 の倉庫で `--dry-run` すると 2,139 行になる（作り直しは未実施）。
+
 ## 2026-09-10 追記（EDINET API ホスト差し替え）
 
 - FSA が 2026-08-29 頃に EDINET API を **`api.edinet-fsa.go.jp/api/v2`** へ移し、旧ホストは 301 のみ。
