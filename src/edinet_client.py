@@ -10,7 +10,10 @@ from src.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
 
-EDINET_BASE_URL = "https://disclosure.edinet-fsa.go.jp/api/v2"
+# ⚠ 2026-08-29 頃、FSA が EDINET API を api.edinet-fsa.go.jp へ移した。旧ホスト
+#   disclosure.edinet-fsa.go.jp/api/v2 は HTTP 301 を返すだけ（httpx は既定でリダイレクトを
+#   追わないため raise_for_status() で落ちる）。2026-09-10 に横断で差し替え。
+EDINET_BASE_URL = "https://api.edinet-fsa.go.jp/api/v2"
 
 EXTRAORDINARY_REPORT_CODE = "180"
 TAIRYO_HOYU_CODES = frozenset({"350", "360"})

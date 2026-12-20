@@ -16,7 +16,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEY = os.getenv("EDINET_API_KEY", "")
-BASE_URL = "https://disclosure.edinet-fsa.go.jp/api/v2"
+# ⚠ 2026-08-29 頃、FSA が EDINET API を api.edinet-fsa.go.jp へ移した。旧ホスト
+#   disclosure.edinet-fsa.go.jp/api/v2 は HTTP 301 を返すだけ（httpx は既定でリダイレクトを
+#   追わないため raise_for_status() で落ちる）。2026-09-10 に横断で差し替え。
+BASE_URL = "https://api.edinet-fsa.go.jp/api/v2"
 HEADERS = {"Ocp-Apim-Subscription-Key": API_KEY}
 
 # 対象企業（証券コード → 企業名）

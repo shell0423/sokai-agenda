@@ -2,6 +2,13 @@
 
 > このプロジェクトを触る前にまずここを読む。詳細な使い方は README.md。
 
+## 2026-09-10 追記（EDINET API ホスト差し替え）
+
+- FSA が 2026-08-29 頃に EDINET API を **`api.edinet-fsa.go.jp/api/v2`** へ移し、旧ホストは 301 のみ。
+  `check_activists.py` / `fetch_holdings.py` / `src/edinet_client.py` の3箇所を新ホストへ差し替えた（横断作業・`~/Claude/task/`）。
+  日次の `com.sokai.refresh`（`publish.py --fast`）は EDINET を叩かないので実害は無かったが、
+  `--fast` 無しのフル更新や `check_activists.py` を手で回すと旧ホストでは落ちていたはず。2026-12-20 にコミット・公開。
+
 ## 今どうなっているか (2026-08-17)
 
 - **✅ 大量保有の取得を倉庫参照へ切り替え、公開済み**（commit `c885199`）。
